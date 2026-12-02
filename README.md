@@ -1,33 +1,36 @@
-# AXE MML-simulator
+# AXE MML simulator
 
-En simulator av Ericsson AXE:s MML-dialog. Kräver bara Python 3.9 eller senare.
+Unofficial simulator of the Ericsson AXE MML command line, for training.
+Not affiliated with Ericsson. Requires only Python 3.9 or later.
 
-    python3 -m axesim                # interaktivt
-    python3 -m axesim < kommandon.txt
-    python3 -m axesim --reset        # glöm sparat tillstånd
-    python3 -m axesim --state FIL    # annan tillståndsfil
-    python3 -m unittest              # tester
+    python3 -m axesim                # interactive
+    python3 -m axesim < commands.txt
+    python3 -m axesim --reset        # forget the saved state
+    python3 -m axesim --state FILE   # use another state file
+    python3 -m unittest              # run the tests
 
-| Inmatning | Betydelse |
+| Input | Meaning |
 |---|---|
-| `KOD:PAR=värde,PAR=värde;` | kommando, får delas på flera rader |
-| `&` / `&&` | flera värden / intervall: `DEV=MALT-1&&-9` |
-| `! text !` | kommentar |
-| `;` | bekräftar ett kommando som ekats tillbaka |
-| Ctrl-D | hämtar utskrifter efter `ORDERED` |
-| Ctrl-C | avbryter inmatningen |
-| `HELP;` / `EXIT;` | kommandolista (finns bara i simulatorn) / avsluta |
+| `CODE:PAR=value,PAR=value;` | command, may span several lines |
+| `&` / `&&` | several values / range: `DEV=MALT-1&&-9` |
+| `! text !` | comment |
+| `;` | confirms a command that has been echoed back |
+| Ctrl-D | fetches printouts after `ORDERED` |
+| Ctrl-C | cancels the input |
+| `HELP;` / `EXIT;` | list commands (simulator only) / leave |
 
-Exempel:
+Example:
 
     RLCRP:CELL=STO001A;
     RXBLI:MO=RXOTRX-0-1,SUBORD;
     ;
     ALLIP;
 
-All data är påhittad. Tillståndet sparas i `~/.axesim.json` efter varje kommando.
-`DP*`, `SY*`, `RE*`, `PT*` och `DIRCP` följer kursmodulen "APZ 212". Övriga utskriftsformat
-och alla felkoder efterliknar AXE men är inte verifierade mot Ericssons dokumentation.
+`SIMFLT;` (simulator only) causes a CP fault to troubleshoot with `REPCI`, `REMCI` and
+`RECCI`. `MCLOC:USR=x,PSW=y;` enters local mode for CPT commands, `EXIT;` leaves it.
 
-`SIMFLT;` (finns bara i simulatorn) skapar ett CP-fel att felsöka med `REPCI`, `REMCI` och
-`RECCI`. `MCLOC:USR=x,PSW=y;` öppnar lokalt läge för CPT-kommandon, `EXIT;` lämnar det.
+All data is fictitious. The state is saved in `~/.axesim.json` after each executed command.
+
+The `DP*`, `SY*`, `RE*`, `PT*` and `DIRCP` commands are based on the course module
+"APZ 212", with some simplifications. Other printout formats and all fault codes imitate
+AXE but have not been verified against Ericsson documentation.
