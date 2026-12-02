@@ -7,6 +7,7 @@ Not affiliated with Ericsson. Requires only Python 3.9 or later.
     python3 -m axesim < commands.txt
     python3 -m axesim --reset        # forget the saved state
     python3 -m axesim --state FILE   # use another state file
+    python3 -m axesim --baud 9600    # line speed, default 2400, 0 for no delay
     python3 -m unittest              # run the tests
 
 | Input | Meaning |
@@ -16,7 +17,7 @@ Not affiliated with Ericsson. Requires only Python 3.9 or later.
 | `! text !` | comment |
 | `;` | confirms a command that has been echoed back |
 | Ctrl-D | fetches printouts after `ORDERED` |
-| Ctrl-C | cancels the input |
+| Ctrl-C | cancels the input or skips the rest of a printout |
 | `HELP;` / `EXIT;` | list commands (simulator only) / leave |
 
 Example:
